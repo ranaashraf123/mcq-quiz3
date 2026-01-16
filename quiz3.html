@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MCQ Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+    .question {
+      background: white;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+    }
+    h3 {
+      margin-top: 0;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>F1: DISEASES OF THE HEAD AND NECK-EXAM</h1>
+<h1>F2: BIBARS FADEL</h1>
+<div id="quiz"></div>
+<button onclick="submitQuiz()">Submit</button>
+
+<script>
+const rawQuestions = `
+
+S: The trigeminal nerve is:
+-: sensitive
+-: motor
++: mixed
+
+
+S: The maxillary nerve exits the cranial cavity through:
++: foramen rotundum
+-: foramen oval 
+-: stylomastoid foramen
+
+
+S: The mandibular nerve exits the cranial cavity through:
+-: foramen rotundum
++: foramen oval
+-: stylomastoid foramen
+
+
+S: Posterior superior alveolar branches arise from the infraorbital nerve:
++: before the nerve enters the orbit
+-: in the posterior infraorbital canal
+-: in the anterior infraorbital canal
+-: after the exit of the nerve from the infraorbital canal,
+
+
+S: Anterior superior alveolar branches arise from the infraorbital nerve:
+-: before the nerve enters the orbit
+-: in the posterior infraorbital canal
++: in the anterior part of the infraorbital canal
+-: after the exit of the nerve from the infraorbital canal
+
+
+S: The superior dental plexus is:
+-: anastomoses of the lacrimal and zygomatic nerves
++: anastomoses of the upper alveolar branches
+-: anastomoses of I, II branches of the trigeminal nerves
+-: anastomoses II, III branches of the trigeminal nerves
+
+
+S: The mandibular nerve is:
+-: motor
+-: sensitive
++: mixed
+
+
+S: I branch of the trigeminal nerve is divided into:
++: frontal nerve
+-: infraorbital nerve
+-: lingual nerve
+-: inferior alveolar nerve
+
+
+S: II branch of the trigeminal nerve is divided into:
+-: lacrimal nerve
++: infraorbital nerve
+-: lingual nerve
+-: zygomatic nerve
+
+
+S: III branch of the trigeminal nerve is divided into:
+-: frontal nerve
+-: zygomatic nerve
+-: infraorbital nerve
++: buccal nerve
+
+
+S: What to do if the patient cannot give a detailed history of the disease?:
+-: don't care about it
++: ask leading questions
++: call relatives for a conversation
+-: record in the medical history that it was not possible to collect an anamnesis of the disease
+
+
+S: If the patient is brought to the emergency room unconscious medical history:
+-: not filled
++: recorded from the words of accompanying persons
+-: filled after normalization of the state
+-: not issued
+-: the medical history is filled in after the condition is normalized
++: the medical history is filled in according to the words of the ambulance team
+
+
+S: How to properly palpate? :
++: from "healthy" to "diseased" area of the body
+-: from the "sick" to the "healthy" part of the body
+-: irrelevant
+-: tactics envy from pathology
+
+
+S: The symptom of fluctuation is:
++: feeling liquid filled on palpation
+-: feeling of numbness on the skin
+-: slight crunch on palpation in areas of subcutaneous emphysema
+-: blanching on pressure of tissues of the area of capillary hemangioma
+
+
+S: Normal levels of hemoglobin in the blood of an adult healthy person:
+-: 80 g/l
+-: 0.5-1.0 g/l
+-: 80-100 g/l
++: 120-160 g/l
+
+
+S: The normal amount of saliva produced per day by a healthy adult is:
+-: 0.5 liters
++: 1.5-2.0 liters
+-: 300 ml
+-: 3.5 liters
+
+
+S: The fourth degree of mobility corresponds to the movement of the tooth:
+-: in the anteroposterior direction
+-: in the anteroposterior and lateral directions
++: in the anteroposterior, lateral directions and around its axis
+-: up, down
+
+
+S: Surgical interventions that are performed according to life indications (bleeding stop, tracheostomy, removal of a foreign body from the airways) are called
++: emergency
+-: bloodless
+-: palliative
+-: radical
+
+
+S: The sterile table remains sterile for (hours):
+-: 1-2
+-: 2-4
++: 3-6
+-: 4-10
+-: 10-12
+
+
+S: The surface of the dental unit is cleaned with a disinfectant solution:
+-: once a day
+-: twice a day
+-: three times a day
++: after each patient
+-: five times a day
+
+
+S: Asepsis is achieved by:
++: disinfection
+-:  treatment of the focus of infection
++: carrying out special sanitary and hygienic organizational measures
++: sterilization
+
+
+S: The method of preventing the penetration of microbes into a wound or the body during diagnostic or therapeutic manipulations is
+-: antiseptic
++: asepsis
+-: disinfection
+-: sterilization
+
+
+S: Class B disposable waste bags must be colored:
+-: white
++: yellow
+-: green
+-: red
+
+
+S: Surfaces of working tables in case of contamination with blood are treated with a 3% solution of chloramine:
+-: twice with an interval of 10 minutes
++: twice with an interval of 15 minutes
+-: twice with an interval of 20 minutes
+-: once
+
+
+S: Premedication is carried out with the aim:
+-: facilitating the operation
++: sedation of the patient
+-: shorten the duration of the operation
+-: speedy recovery from anesthesia
++: enhancing the action of local anesthetic
+-: relaxation of the pectoral muscles
++: prevention of postoperative pain
+
+
+S: In the premedication regimen for patients undergoing surgery under general anesthesia, the introduction of:
+-: cordiamint
++: atropine
+-: adrenaline
+-: dexazone
+
+
+S: The inclusion of atropine in the premedication regimen for patients undergoing surgery under general anesthesia is indicated, since it depresses:
+-: heart activity
++: secretion of salivary glands
+-: nervous system
+-: peristalsis
+
+
+S: The scheme of sedative preparation of patients for surgery includes drugs from the group:
+-: narcotic analgesics
++: anxiolytics
+-: non-narcotic analgesics
+-: antianginal
++: tranquilizers
+
+
+S: Tranquilizer are:
+-: phenofarbital
++: diazepam
+-: morphine
+-: caffeine
++: remanium
++: remanium
+
+
+S: Lidocaine refers:
+-: to amine
+-: to air
++: to amide
+-: to isoquinoline derivative
+-: to adamantyl radical
+
+
+S: Absorption of local anesthetics in tissues depends on:
++: solubility in tissues
++: degree of tissue vascularization
+-: from the concentration of the drug
+-: from destruction by tissue enzymes
+
+
+S: Conduction of an impulse along the nerve is due to:
++: membrane depolarization
+-: accumulation of sodium within the cell
+-: penetration of calcium ion
+-: cholinosterase
+-: magnesium ion outlets
+
+S: Vasoconstrictors include:
++: adrenaline
++: vasopressin
++: norepinephrine
+-: Adelfan
+-: atropine
+-: cocaine
+
+
+S: Vasoconstrictors are used to:
++: prolongation of anesthesia
+-: enhance anesthesia
+-: Prevention of common complications
+-: prevention of bleeding
+
+
+S: The injection site for the intraseptal anesthesia needle is
+-: midpoint of distance between two gingival papillae
+-: interdental septum
+-: root tip
++: base of interdental gingival papilla
+
+
+S: For intraligamentary anesthesia recommended needle length (mm)
++: 12
+-: 42
+-: 16
+-: 8
+
+
+S: Anesthetic effect of local anesthetics in the focus of inflammatory
++: sharply decreases 
+-: sharply increases
+-: becomes selective
+-: depends on the stage of the inflammatory process
+
+
+S: Infiltration anesthesia is not taken into account for surgery in the area of lower:
++: molars
+-: premolars
+-: incisors
+-: canines
+
+
+S: In infiltration anesthesia, the anesthetic neutralizes to the dental plexus with:
++: diffusion of anesthesia through bone tissue
+-: blood flow
+-: lymph flow
+-: metabolization
+
+
+S: Anesthesia at torus mandibularis is performed with:
++: wide open mouth
+-: half-open mouth
+-: closed mouth
+-: intranasally way
+
+
+S: Guidelines for anesthesia at torus mandibularis are:
+-: transitional fold of the upper jaw
+-: transitional fold of the lower jaw
++: pterygomandibular raphe
+-: maxillary molars
++: chewing surface of upper jaw molars
+-: chewing surface of lower jaw molars
+
+
+S: With anesthesia at torus mandibularis, the zone of anesthesia occurs:
++: all teeth of the lower jaw
++: half lower lip
++: half front 1/3 tongue
++: the entire mucosa of the alveolar process
+-: vestibular part of the mucous membrane of the alveolar process
+-: premolars of the lower jaw
+-: molars of the lower jaw
+-: canines of the lower jaw
+
+
+S: With mandibular anesthesia block:
++: lingual nerve
+-: buccal nerve
++: inferior alveolar nerve
+-: all answers
+
+
+S: In mandibular anesthesia, the needle is inserted 1 cm:
+-: below the chewing surface of the molars of the lower jaw
++: above the chewing surface of the molars of the lower jaw
+-: below the chewing surface of the maxillary molars
+-: below the chewing surface of the maxillary molars
+
+
+S: With mandibular anesthesia, the mucosa in the area is not anesthetized:
+-: incisors
+-: canines
+-: premolars
++: molars
+
+
+S: With mental anesthesia with entry into the canal, anesthetize:
++: teeth and soft tissues
+-: only teeth
+-: only soft tissues
+
+
+S: With mental anesthesia, do not anesthetize:
+-: incisors
+-: canines
+-: premolars
++: molars
+
+
+S: Nerve block occurs during Gow-Gates anesthesia:
+-: lingual and buccal
+-: lingual and lower alveolar
++: lingual, buccal and lower alveolar
+-: lingual, inferior alveolar and mental
+
+
+S: The purpose of anesthesia according to Berche is blockade:
+-: lingual and inferior alveolar nerves
+-: lingual, buccal and lower alveolar
++: motor fibers of the trigeminal nerve
+-: anesthesia of the pharynx
+
+
+S: When performing anesthesia according to Bershe regarding the tragus of the ear, the injection point is located anteriorly on:
+-: 1 cm
++: 2cm
+-: 3 cm
+-: 3.5cm
+
+
+S: When performing anesthesia according to Bershe-Dubov, the needle is inserted to a depth:
+-: 1-1.5cm
+-: 2-2.5 cm
++: 3-3.5cm
+-: 3-4 cm.
+
+
+S: During the operation of removing the 3.7 tooth, it is necessary to perform anesthesia:
+-: mandibular
++: mandibular and buccal 
+-: in the region of the buccal nerve
+-: in the region of the lingual nerve
+-: mental
+
+
+S: For anesthesia at maxillary tuberosity, the direction of the needle:
++: upward, backward, inward
+-: downward, backward, inward
+-: downward, forward, outward
+-: upward and forward
+
+
+S: For anesthesia at maxillary tuberosity, it is necessary to pre-release the anesthetic while inserting the needle to prevent:
++: hematomas
+-: bleeding
+-: paresis
+-: asphyxia
+
+
+S: The injection site for the extraoral method of infraorbital anesthesia is the point:
++: 1 cm below and medial to the projection of the infraorbital foramen on the skin
+-: 2 cm below and medial to the projection of the infraorbital foramen on the skin
+-: 2 cm below and lateral to the projection of the infraorbital foramen on the skin
+-: projecting the infraorbital foramen onto the skin
+-: 1 cm below and lateral to the projection of the infraorbital foramen on the skin
+-: 1 cm above and medial to the projection of the infraorbital foramen on the skin
+
+
+S: With infraorbital anesthesia, it is anesthetized:
++: half upper lip
+-: root of the nose
+-: nasal mucosa
+-: cheek
++: premolars
+-: molars
++: canines
++: Incisors
++: whole maxillary sinus
+-: inner ear
+-: anterior wall of maxillary sinus
+-: corner of the mouth
+-: middle and posterior SA
+-: anterior and posterior SA
++: anterior and middle SA
+
+
+S: The direction of the needle to block great palatine nerve:
+-: upward, backward, inward
++: upward, backward, outward
+-: downward, backward, inward
+-: downward, backward, outward
+-: upward, forward, inward
+
+
+S: Direction of the needle during infraorbital anesthesia:
+-: upward, backward, inward
++: upward, backward, outward
+-: downward, backward, inward
+-: downward, backward, outward
+-: upward, forward, outward
+
+
+S: When performing infraorbital anesthesia by the intraoral method the needle is injected into the transitional fold between:
+-: lateral incisor and canine
+-: canine and first premolar
+-: first and second premolar
++: central and lateral incisors
+-: central incisors
+
+
+S: Local early complications during anesthesia include:
+-: phlegmon
+-: abscess
+-: bleeding
+-: myocardial infarction
+-: lymphostasis
++: hematoma
+
+
+S: Syncope is a condition in which there are
+-: stenotic asphyxia
+-: broncho spasm
+-: prolonged loss of consciousness
++: short-term loss of consciousness
++: decreased muscle tone
+-: increased muscle tone
+-: skin hyperemia
+-: laryngospasm
++: blanching of the skin
+-: constriction of the pupils
++: slightly dilated pupils
+
+
+S: The causes of syncope in dental practice are
+-: toxic effect of anesthetic
++: patient's fear
+-: blood disease
+-: vasoconstrictor overdose
++: severe pain syndrome
+-: liver disease
++: hypoglycemia
+-: adrenaline overdose
+-: hyperglycemia
++: mechanical compression of the carotid arteries with a strongly thrown back head
+
+
+S: Collapse is
+-: allergic reaction to an antigen
+-: Loss of consciousness with lack of muscle tone
++: manifestation of vascular insufficiency with preservation of consciousness
+-: manifestation of vascular insufficiency with loss of consciousness
+
+
+S: Collapse is characteristic
+-: asymptomatic course
++: rapidly progressing clinic of hypotension
+-: edema of the airways
+-: increase in pressure to crisis levels
++: rapidly progressing clinic of hypertension
+
+
+S: In the treatment of collapse, it is mandatory to administer
+-: atropine
++: cordiamine
+-: Vit C
+-: physical treatment
++: adrenaline
+
+
+S: Breathing during collapse
+-: deep
++: superficial
+-: intermittent
+-: is absent
+
+
+S: Anaphylactic shock mainly develops at the background of
+-: diathesis
+-: intoxication
+-: chronic pancreatitis
++: previous allergic reaction
+
+
+S: MASSETRIC MUSCLE
++: starts from the inferior edge of the zygomatic bone and zygomatic arch
+-: occupies the entire space of the temporal fossa
+-: begins in pterygoid fossa
+-: originates from the inferior surface of the sphenoid bone
+
+
+S: MEDIAL PTERYGOID MUSCLE
+-: starts from the lower edge of the zygomatic bone
+-: occupies the entire space of the temporal fossa of the skull
++: attached to the inner surface of the angle of the lower jaw
+-: attached to the disc of the TMJ
+
+
+S: LATERAL PTERYGOID MUSCLE
+-: attached to the outer surface of the mandibular ramus
+-: attached to the inner surface of the angle of the mandible
++: starts from the greater wing of the sphenoid bone
+
+
+S: MUSCLE THAT LIFTS THE MANDIBLE
+-: maxillo-hyoid
+-: digastric
+-: geniohyoid muscle
++: medial pterygoid
+-: mylohyoid muscle
+
+
+S: MUSCLE THAT LOWERS THE MANDIBLE
+-: chewing
++: digastric
+-: temporal
+-: medial pterygoid
+
+
+S: IT IS NOT FROM THE STRUCTURES OF THE ORBITAL MEDIAL WALL 
+-: frontal process of the maxillary bone
+-: lacrimal bone
+-: orbital plate of the ethmoid bone
++: zygomatic bone
+
+
+S: THE LATERAL WALL OF THE ORBIT IS FORMED
++: zygomatic bone
+-: pterygoid wings of the sphenoid bone
+-: lesser wings of the sphenoid bone
+-: palatine bone
+
+
+S: THE UPPER WALL OF THE ORBIT IS FORMED
+-: lacrimal bone
+-: orbital surface of the zygomatic
++: orbital part of the frontal bone
+-:  orbital part of the maxilla
+
+
+S: THE LOWER WALL OF THE ORBIT IS FORMED
+-: frontal process of maxillary bone
+-: body of sphenoid bone
++: zygomatic bone
+-: frontal
+
+
+S: THROUGH THE UPPER ORBITAL FISSURE, DOESN’T ENTER
+-: trigeminal nerve
+-: oculomotor nerve
+-: abducens nerve
++: optic nerve
+-: facial nerve
+
+
+S: PASSES THROUGH THE UPPER ORBITAL FISSURE IN THE ORBIT
+-: ophthalmic artery
++: superior ophthalmic vein
+-: inferior ophthalmic vein
+-: optic nerve
+
+
+S: PASSES THROUGH THE OPTIC CANAL
++: optic nerve
+-: infraorbital nerve
+-: superior ophthalmic vein
+-: inferior ophthalmic vein
+
+
+S: PENETRATES INTO THE ORBIT THROUGH THE INFERIOR ORBITAL FISSURE
++: infraorbital nerve
+-: optic nerve
+-: diverting
+-: trochlear nerves
+
+
+S: PASSES THROUGH THE INFERIOR ORBITAL FISSURE IN THE ORBIT
+-: ophthalmic artery
+-: superior ophthalmic vein
++: inferior ophthalmic vein
+-: optic nerve
+
+
+S: ACCORDING TO ANATOMICAL AND TOPOGRAPHICAL CLASSIFICATION THERE ARE:
++: peri maxillary abscesses and phlegmon
+-: peri zygomatic abscesses and phlegmon
+-: perifacial abscesses and phlegmon
+-: periocular abscesses and phlegmon
+-: paranasal abscesses and phlegmon
+
+
+
+S: ACCORDING TO THE ANATOMICAL AND TOPOGRAPHICAL CLASSIFICATION THERE ARE:
+-: adjacent to the zygomatic bone
+-: adjacent to the hyoid bone
++: adjacent to the upper jaw
+-: adjacent to the temporal bone
+-: all answers are correct
+
+
+S: ACCORDING TO THE ANATOMICAL AND TOPOGRAPHICAL CLASSIFICATION THERE ARE:
++: superficial and deep
+-: marginal and middle
+-: transverse and longitudinal
+-: lateral and medial
+-: only medial
+
+
+S: SUBMENTAL ABSCESSES AND PHEGMONAS ACCORDING TO ANATOMICAL AND TOPOGRAPHICAL CLASSIFICATION ARE:
+-: superficial adjacent to the maxilla
+-: deep adjacent to the mandible
++: superficial adjacent to the mandible
+-: deep adjacent to the maxilla
+-: median adjacent to the maxilla
+
+
+S: PTERYGOMANDIBULAR ABSCESSES AND PHLEGMONS, ACCORDING TO THE ANATOMICAL AND TOPOGRAPHICAL CLASSIFICATION, ARE:
+-: superficial adjacent to the maxilla
++: deep adjacent to the mandible
+-: superficial adjacent to the mandible
+-: deep adjacent to the maxilla
+-: median adjacent to the maxilla
+
+
+S: ABSCESSES AND PHEGMONAS OF THE PAROTID-MASSETRIC AREA ACCORDING TO ANATOMICAL AND TOPOGRAPHICAL CLASSIFICATION RELATE TO:
+-: superficial adjacent to the maxilla
+-: deep adjacent to the mandible
++: superficial adjacent to the mandible
+-: deep adjacent to the maxilla
+-: median adjacent to the mandible
+
+
+S: ABSCESSES AND PHEGMONS OF THE SUBLINGUAL REGION ACCORDING TO THE ANATOMICAL AND TOPOGRAPHICAL CLASSIFICATION RELATE TO:
+-: superficial adjacent to the maxilla
++: deep adjacent to the mandible
+-: superficial adjacent to the mandible
+-: deep adjacent to the maxilla
+-: median adjacent to the mandible
+
+
+S: ABSCESSES AND PHEGMONIS OF THE SUBORBITAL REGION ACCORDING TO THE ANATOMICAL AND TOPOGRAPHICAL CLASSIFICATION ARE TO:
++: superficial adjacent to the maxilla
+-: deep adjacent to the mandible
+-: superficial adjacent to the mandible
+-: deep adjacent to the maxilla
+-: superficial adjacent to the zygomatic bone
+
+
+S: ABSCESSES AND PHEGMONAS OF THE INFRATEMPORAL REGION ACCORDING TO THE ANATOMICAL AND TOPOGRAPHICAL CLASSIFICATION ARE TO:
+ -: superficial adjacent to the maxilla
+-: deep adjacent to the mandible
+-: superficial adjacent to the mandible
++: deep adjacent to the maxilla
+-: superficial adjacent to the zygomatic bone
+
+
+S: ABSCESSES AND PHLEGMONS OF THE ZYGOMATIC REGION ACCORDING TO THE ANATOMICAL AND TOPOGRAPHIC CLASSIFICATION REFER TO:
+-: superficial adjacent to the maxilla
+-: deep adjacent to the mandible
+-: superficial adjacent to the mandible
++: abscesses and phlegmons of areas adjacent to the maxilla
+-: median adjacent to the mandible
+
+
+S: INTERNAL BORDER OF THE PERIOPHARYNGEAL SPACE:
+-: constrictor of the pharynx
+-: medial pterygoid muscle
++: interpterygoid fascia and medial pterygoid muscle
+-: lateral pterygoid muscle
+-: parotid salivary gland
+
+
+S: LATERAL BORDER OF THE PERIOPHARYNGEAL SPACE:
+-: constrictor of the pharynx
++: medial pterygoid muscle 
+-: interpterygoid fascia and medial pterygoid muscle
+-: lateral pterygoid muscle
+-: parotid salivary gland
+
+
+S: ANTERIOR BORDER OF THE PERIOPHARYNGEAL SPACE:
+-: medial pterygoid muscle
+-: interpterygoid fascia and medial pterygoid muscle
++: parotid salivary gland 
+-: lateral pterygoid muscle
+-: submandibular salivary gland
+
+S: POSTERIOR BORDER OF THE PERIOPHARYNGEAL SPACE:
+-: medial pterygoid muscle
+-: lateral pterygoid muscle
++: styloid process with muscles extending from it
+-: base of the skull
+-: lateral fascial spurs extending from the prevertebral fascia to the pharyngeal wall
+
+S: IN THE ACUTE STAGE OF THE DISEASE, ONE OF THE TREATMENT TASKS OF PATIENTS WITH PHLEGMONS AND ABSCESSES OF THE MFR AND NECK IS:
+-: acceleration of wound healing
+-: elimination of the infectious focus in order to prevent the recurrence of the disease
+-: prevention and elimination of persistent reduction of the lower jaw
++: limiting the zone of spread of the infectious-inflammatory process and restoring the disturbed balance between the infectious focus and the patient's body
+-: correction of metabolic disorders and improvement of the functions of vital organs and systems
+
+S: IN THE SUB-ACUTE STAGE OF THE DISEASE, ONE OF THE OBJECTIVES OF TREATMENT OF PATIENTS WITH PHLEGMON AND ABSCESSES OF THE MFR AND NECK IS:
++: prevention and elimination of persistent reduction of the lower jaw
+-: prevention of irreversible tissue changes associated with impaired microcirculation 
+-: correction of metabolic disorders and improvement of the functions of vital organs and systems
+-: limiting the zone of spread of the infectious-inflammatory process and restoring the disturbed balance between the infectious focus and the patient's body
+-: cessation of entry from the primary infectious focus of microbes, toxins, tissue decay products
+
+S: LIMITATION OF THE ZONE OF DISTRIBUTION OF THE INFECTIOUS-INFLAMMATORY PROCESS AND RESTORATION OF AN IMPAIRED BALANCE BETWEEN THE INFECTIOUS FOCUS AND THE PATIENT'S ORGANISM IMPLIES:
+-: acceleration of rejection of necrotic tissues
+-: activation of reparative processes
+-: improvement of the rheological properties of blood
++: stopping the flow of microbes, toxins, tissue decay products from the primary infectious focus
+-: limiting the zone of spread of the infectious-inflammatory process and restoring the disturbed balance between the infectious focus and the patient's body
+
+S: LIMITATION OF THE ZONE OF DISTRIBUTION OF THE INFECTIOUS-INFLAMMATORY PROCESS AND RESTORATION OF AN IMPAIRED BALANCE BETWEEN THE INFECTIOUS FOCUS AND THE PATIENT'S ORGANISM IMPLIES:
++: suppression of vital activity of pathogens, neutralization of bacterial toxins
+-: acceleration of rejection of necrotic tissues
+-: improvement of the rheological properties of blood
+-: correction of hypercoagulemia
++: conducting hyposensitizing therapy in patients with a hyperergic type of reaction
+
+S: CORRECTION OF METABOLIC DISORDERS AND IMPROVEMENT OF THE FUNCTIONS OF VITAL ORGANS AND SYSTEMS IMPLIES:
+-: acceleration of rejection of necrotic tissues
+-: improvement of the rheological properties of blood
++: elimination of violations of the function of the respiratory system
+-: correction of hypercoagulemia
+-: correction of violations of water-salt and protein balance
+
+S: NON-ODONTOGENIC CAUSE OF ABSCESS DEVELOPMENT
+THE PERIOPHARYNGEAL SPACE IS:
++: acute tonsillitis
+-: furuncle of the upper lip
+-: buccal lymphadenitis
+-: parotid lymphadenitis
+-: acute periodontitis of the third molar of the upper jaw
+
+S: ODONTOGENIC CAUSE OF THE DEVELOPMENT OF THE ABSCESS OF THE PERIOPHARYNGEAL SPACE IS:
+-: thin submandibular sialadenitis
+-: lymphadenitis of the buccal region
+-: lymphadenitis of the parotid region
++: acute periodontitis of the molar of the upper and lower jaw
+-: acute periodontitis of the incisors of the upper and lower jaw 
+
+S: WITH UNFAVORABLE COURSE OF THE ABSCESS OF THE PERIPHARANGEAL SPACE, THE INFECTION IS SPREADING TO:
+-: buccal area
+-: pterygopalatine fossa
++: posterior mediastinum
+-: infratemporal fossa
+-: parotid salivary gland
+
+S: THE ANTERIOR INFERIOR BORDER OF THE SUBMANANDIBLE SPACE IS:
+-: posterior belly of the digastric muscle
+-: the inner surface of the body of the lower jaw
++: anterior belly of the digastric muscle
+-: the outer surface of the body of the lower jaw
+-: sublingual salivary gland
+
+S: THE POSTERIOR INFERIOR BORDER OF THE SUBMANANDIBLE SPACE IS:
++: posterior belly of the digastric muscle
+-: the inner surface of the body of the lower jaw
+-: anterior belly of the digastric muscle
+-: the outer surface of the body of the lower jaw
+-: sublingual salivary gland
+
+S: THE EXTERNAL BORDER OF THE SUBMANANDIBLE SPACE IS:
+-: posterior belly of the digastric muscle
++: the inner surface of the body of the lower jaw
+-: anterior belly of the digastric muscle
+-: the outer surface of the body of the lower jaw
+-: sublingual salivary gland
+
+S: THE SUPERIOR BORDER OF THE SUBMANANDIBLE SPACE IS:
+-: posterior belly of the digastric muscle
+-: the inner surface of the body of the lower jaw
+-: anterior belly of the digastric muscle
+-: the outer surface of the body of the lower jaw
++: mylohyoid muscle
+
+S: ODONTOGENIC CAUSE OF THE DEVELOPMENT OF THE ABSCESS OF THE SUBMANANDIBLE SPACE IS:
+-: thin submandibular sialadenitis
+-: lymphadenitis of the submandibular region
+-: lymphadenitis of the sublingual region
++: acute periodontitis of the molar of the lower jaw
+-: acute periodontitis of the incisors of the upper jaw 
+
+S: IN THE SUBMANILLIBLE TRIANGLE IS LOCATED:
+-: parotid salivary gland
+-: sublingual salivary gland
++: submandibular salivary gland
+-: thymus
+-: the outer surface of the body of the lower jaw
+
+S: IN THE SUBMANILLIBLE TRIANGLE PASSES:
+-: carotid artery
+-: lingual artery
+-: vertebral artery
++: facial artery
+-: facial vein
+
+S: IN THE SUBLINGUAL REGION IS:
+-: internal jugular vein
+-: facial vein
++: lingual vein
+-: retromandiblar vein
+-: facial artery
+
+S: THE INFERIOR BORDER OF THE SUBLINGUAL REGION IS:
++: mylohyoid muscle
+-: mucous membrane of the bottom of the mouth
+-: the inner surface of the body of the lower jaw
+-: lateral surface of the root of the tongue
+-: masseter muscle
+
+S: THE SUPERIOR BORDER OF THE SUBLINGUAL REGION IS:
+-: mylohyoid muscle 
++: mucous membrane of the bottom of the mouth
+-: the inner surface of the body of the lower jaw
+-: lateral surface of the root of the tongue
+-: masseter muscle
+
+S: THE ANTERIOR BORDER OF THE SUBMENTAL REGION IS:
+-: fascia superficialis cervicalis
+-: hyoid bone
+-: mylohyoid muscle
+-: anterior bellies of the digastric muscle
++: mandibular body
+
+S: THE POSTERIOR BORDER OF THE SUBMENTAL REGION IS:
+-: fascia superficialis cervicalis
+-: body of the lower jaw
++: hyoid bone
+-: mylohyoid muscle
+-: anterior bellies of the digastric muscle
+
+S: THE SUPERIOR BORDER OF THE SUBMENTAL REGION IS:
+-: fascia superficialis cervicalis
+-: body of the lower jaw
+-: hyoid bone
++: mylohyoid muscle
+-: anterior bellies of the digastric muscle
+
+S: THE INFERIOR BORDER OF THE SUBMENTAL REGION IS:
++: fascia superficialis cervicalis
+-: body of the lower jaw
+-: hyoid bone
+-: mylohyoid muscle
+-: anterior bellies of the digastric muscle
+
+S: THE EXTERNAL BORDER OF THE SUBMENTAL REGION IS:
+-: fascia superficialis cervicalis
+-: body of the lower jaw
+-: hyoid bone
+-: mylohyoid muscle
++: anterior bellies of the digastric muscle
+
+S: THE SUPERIOR BORDER OF THE INFRAORBITAL REGION IS:
++: inferior edge of the orbit
+-: alveolar process of the maxilla
+-: edge of the piriform aperture
+-: zygomatic-maxillary suture
+-: anterior wall of maxilla
+
+S: THE INFERIOR BORDER OF THE INFRAORBITAL REGION IS:
+-: inferior edge of the orbit
++: alveolar process of the maxilla
+-: edge of the piriform aperture
+-: zygomatic-maxillary suture
+-: anterior wall of maxilla
+
+S: THE INTERNAL BORDER OF THE INFRAORBITAL REGION IS:
+-: inferior edge of the orbit
+-: alveolar process of the maxilla
++: edge of the piriform aperture
+-: zygomatic-maxillary suture
+-: anterior wall of maxilla
+
+S: THE EXTERNAL BORDER OF THE INFRAORBITAL REGION IS:
+-: inferior edge of the orbit
+-: alveolar process of the maxilla
+-: edge of the piriform aperture
++: zygomatic-maxillary suture
+-: anterior wall of maxilla
+
+S: THE SUPERIOR BORDER OF THE ZYGOMATIC REGION IS:
++: inferior external edge of the orbit
+-: inferior edge of the zygomatic bone
+-: zygomatic-maxillary suture
+-: temporal-zygomatic suture
+-: inferior internal edge of the orbit
+
+S: THE INFERIOR BORDER OF THE ZYGOMATIC REGION IS:
+-: inferior external edge of the orbit
++: inferior edge of the zygomatic bone
+-: zygomatic-maxillary suture
+-: temporal-zygomatic suture
+-: inferior internal edge of the orbit
+
+S: THE ANTERIOR BORDER OF THE ZYGOMATIC REGION IS:
+-: inferior external edge of the orbit
+-: inferior edge of the zygomatic bone
++: zygomatic-maxillary suture
+-: temporal-zygomatic suture
+-: inferior internal edge of the orbit
+
+S: THE POSTERIOR BORDER OF THE ZYGOMATIC REGION IS:
+-: inferior external edge of the orbit
+-: inferior edge of the zygomatic bone
+-: zygomatic-maxillary suture
++: temporal-zygomatic suture
+-: inferior internal edge of the orbit
+
+S: THE SUPERIOR BORDER OF THE BUCCAL REGION IS:
++: inferior edge of the zygomatic bone
+-: inferior edge of the body of the lower jaw
+-: circular muscle of the mouth
+-: anterior edge of the m. masseter
+-: superior edge of the zygomatic bone
+
+S: THE INFERIOR BORDER OF THE BUCCAL REGION IS:
+-: inferior edge of the zygomatic bone
++: inferior edge of the body of the lower jaw
+-: circular muscle of the mouth
+-: anterior edge of the m. masseter
+-: superior edge of the zygomatic bone
+
+S: THE ANTERIOR BORDER OF THE BUCCAL REGION IS:
+-: inferior edge of the zygomatic bone
+-: inferior edge of the body of the lower jaw
++: circular muscle of the mouth
+-: anterior edge of the m. masseter
+-: superior edge of the zygomatic bone
+
+S: THE POSTERIOR BORDER OF THE BUCCAL REGION IS:
+-: inferior edge of the zygomatic bone
+-: inferior edge of the body of the lower jaw
+-: circular muscle of the mouth
++: anterior edge of the m. masseter
+-: superior edge of the zygomatic bone
+
+S: THE SUPERIOR BORDER OF THE INFRATEMPORAL REGION IS:
++: inferior temporal surface of the greater wing of the sphenoid bone
+-: tubercle of the upper jaw
+-: lateral plate of pterygoid process
+-: inner surface of the mandibular ramus
+-: styloid process of temporal bone
+-: buccal pharyngeal fascia
+
+S: THE ANTERIOR BORDER OF THE INFRATEMPORAL REGION IS:
+-: inferior temporal surface of the greater wing of the sphenoid bone
++: tubercle of the upper jaw
+-: lateral plate of pterygoid process
+-: inner surface of the mandibular ramus
+-: styloid process of temporal bone
+-: buccal pharyngeal fascia
+
+S: THE INTERNAL BORDER OF THE INFRATEMPORAL REGION IS:
+-: inferior temporal surface of the greater wing of the sphenoid bone
+-: tubercle of the upper jaw
++: lateral plate of pterygoid process
+-: inner surface of the mandibular ramus
+-: styloid process of temporal bone
+-: buccal pharyngeal fascia
+
+S: THE EXTERNAL BORDER OF THE INFRATEMPORAL REGION IS:
+-: inferior temporal surface of the greater wing of the sphenoid bone
+-: tubercle of the upper jaw
+-: lateral plate of pterygoid process
++: inner surface of the mandibular ramus
+-: styloid process of temporal bone
+-: buccal pharyngeal fascia
+
+S: THE POSTERIOR BORDER OF THE INFRATEMPORAL REGION IS:
+-: inferior temporal surface of the greater wing of the sphenoid bone
+-: tubercle of the upper jaw
+-: lateral plate of pterygoid process
+-: inner surface of the mandibular ramus
++: styloid process of temporal bone
+-: buccal pharyngeal fascia
+
+S: THE INFERIOR BORDER OF THE INFRATEMPORAL REGION IS:
+-: inferior temporal surface of the greater wing of the sphenoid bone
+-: tubercle of the upper jaw
+-: lateral plate of pterygoid process
+-: inner surface of the mandibular ramus
+-: styloid process of temporal bone
++: buccal pharyngeal fascia
+
+S: THE SUPERIOR BORDER OF THE RETROMANDIBLE REGION IS:
++: inferior wall of the external auditory canal 
+-: inferior edge of the mandible
+-: posterior edge of the mandibular ramus
+-: medial pterygoid muscle
+-: lateral pterygoid muscle
+
+S: THE SUPERIOR BORDER OF THE RETROMANDIBLE REGION IS:
++: capsule of the TMJ
+-: medial pterygoid muscle
+-: mastoid process 
+-: sternocleidomastoid muscle
+-: styloid process 
+
+S: THE INFERIOR BORDER OF THE RETROMANDIBLE REGION IS:
+-: inferior of the external auditory canal 
+-: capsule of the TMJ
++: inferior edge of the mandible
+-: posterior edge of the mandibular ramus
+-: sternocleidomastoid muscle
+-: styloid process 
+
+S: THE ANTERIOR BORDER OF THE RETROMANDIBLE REGION IS:
+-: lower wall of the external auditory canal 
+-: the capsule of the TMJ
+-: inferior edge of the mandible
++: posterior edge of the mandibular ramus
+-: lateral pterygoid muscle
+
+S: THE ANTERIOR BORDER OF THE RETROMANDIBLE REGION IS:
+-: lower wall of the external auditory canal 
++: medial pterygoid muscle
+-: lateral pterygoid muscle
+-: sternocleidomastoid muscle
+-: masseter muscle
+
+S: THE POSTERIOR BORDER OF THE RETROMANDIBLE REGION IS:
+-: the capsule of the TMJ
+-: medial pterygoid muscle
++: mastoid process 
+-: styloid process 
+-: masseteric fascia
+
+S: THE POSTERIOR BORDER OF THE RETROMANDIBLE REGION IS:
+-: the capsule of the TMJ
+-: medial pterygoid muscle
++: sternocleidomastoid muscle
+-: styloid process 
+-: masseteric fascia
+
+S: THE INTERNAL BORDER OF THE RETROMANDIBLE REGION IS:
+-: medial pterygoid muscle
+-: mastoid process 
+-: sternocleidomastoid muscle
++: styloid process 
+-: masseteric fascia
+
+S: THE EXTERNAL BORDER OF THE RETROMANDIBLE REGION IS:
+-: medial pterygoid muscle
+-: mastoid process 
+-: sternocleidomastoid muscle
+-: styloid process 
++: masseteric fascia
+
+S: THE ANTERIOR BORDER OF THE PTERYGOPALATINE FOSSA IS:
++: posterior surface of the maxilla
+-: greater wing of the sphenoid bone
+-: anterior surface of the pterygoid process
+-: inferior surface of the greater wing of the sphenoid bone
+-: external surface of the anterior plate of the palatine bone
+
+S: THE POSTERIOR BORDER OF THE PTERYGOPALATINE FOSSA IS:
+-: posterior surface of the maxilla
++: greater wing of the sphenoid bone
+-: inferior surface of the greater wing of the sphenoid bone
+-: greater palatine canal
+-: external surface of the anterior plate of the palatine bone
+
+S: THE SUPERIOR BORDER OF THE PTERYGOPALATINE FOSSA IS:
+-: posterior surface of the maxilla
+-: greater wing of the sphenoid bone
+-: anterior surface of the pterygoid process
++: inferior surface of the greater wing of the sphenoid bone
+-: external surface of the anterior plate of the palatine bone
+
+S: THE INFERIOR BORDER OF THE PTERYGOPALATINE FOSSA IS:
+-: anterior surface of the pterygoid process
+-: inferior surface of the greater wing of the sphenoid bone
++: greater palatine canal
+-: external surface of the anterior plate of the palatine bone
+-: communicates with the infratemporal fossa
+
+S: THE MEDIAL BORDER OF THE PTERYGOPALATINE FOSSA IS:
+-: anterior surface of the pterygoid process
+-: inferior surface of the greater wing of the sphenoid bone
+-: greater palatine canal
+-: external surface of the anterior plate of the palatine bone
+-: communicates with the infratemporal fossa
+
+S: THE LATERAL BORDER OF THE PTERYGOPALATINE FOSSA IS:
+-: anterior surface of the pterygoid process
+-: inferior surface of the greater wing of the sphenoid bone
+-: greater palatine canal
+-: external surface of the anterior plate of the palatine bone
++: communicates with the infratemporal fossa
+
+S: DIFFICULTY SWALLOWING OCCURS WITH PHLEGMON
+-: temporal
+-: zygomatic
+-: buccal region
++: bottom of the mouth
+-: parotid-massetric
+
+S: DIFFICULTY SWALLOWING OCCURS WITH PHLEGMON
+-: temporal
+-: zygomatic
+-: buccal region
+-: parotid-massetric
++: peripharyngeal space
+
+S: DIFFICULTY SWALLOWING OCCURS WITH PHLEGMON
++: pterygomandibular space
+-: zygomatic
+-: buccal region
+-: parotid-massetric
+-: temporal
+
+S: SEVERE DIFFICULTY OPENING THE MOUTH OCCURS WITH PHLEGMON
++: temporal
+-: zygomatic
+-: submandibular
+-: infraorbital
+-: buccal region
+
+S: SEVERE DIFFICULTY OPENING THE MOUTH OCCURS WITH PHLEGMON
+-: zygomatic
+-: submandibular
+-: infraorbital
+-: buccal region
++: parotid-massetric
+
+S: SEVERE DIFFICULTY OPENING THE MOUTH OCCURS WITH PHLEGMON
+-: zygomatic
+-: submandibular
+-: infraorbital
+-: buccal region
++: pterygomandibular space
+
+S: ADENOPHLEGMONS DEVELOP FOR A REASON
+-: abscessing boil
+-: periapical inflammation
+-: Parenchymal sialadenitis
+-: spread of the inflammatory process from other areas
++: the spread of the inflammatory process outside the lymph node
+
+S: A SERIOUS COMPLICATION OF UPPER FACIAL PHLEGMON IS
+-: mumps
+-: mediastinitis
+-: paresis of the facial nerve
+-: soft tissue hematoma
++: cerebral sinus thrombosis
+
+S: A SERIOUS COMPLICATION OF PHLEGMON OF THE LOWER PARTS OF THE FACE IS
+-: mumps
++: mediastinitis
+-: paresis of the facial nerve
+-: soft tissue hematoma
+-: thrombosis of the sinuses of the brain
+
+S: THE INDICATION FOR BLOCKADE ACCORDING TO VISHNEVSKY IS
+-: edema
++: inflammatory infiltrate
+-: empyema of the maxillary sinus
+-: infiltrate with signs of abscess formation
+
+S: THE CAUSATIVE AGENTS OF PHLEGMON OF THE FLOOR OF THE MOUTH ARE MOST OFTEN
+-: anaerobes
++: staphylococci
+-: actinomycetota
+-: pale spirochetes
+-: tuberculosis mycobacteria
+
+S: THE REASON FOR THE DEVELOPMENT OF PHLEGMON OF THE FLOOR OF THE MOUTH IS AN INFLAMMATORY PROCESS IN THE AREA
+-: upper lip
++: mandible teeth
+-: maxillary teeth
+-: lymph nodes of the buccal region
+-: lymph nodes in the parotid region
+
+S: A TYPICAL CLINICAL SIGN OF PHLEGMON OF THE FLOOR OF THE MOUTH IS
+-: trismus
+-: swelling of the mucobuccal fold
+-: edema and hyperemia of the buccal areas
+-: hyperemia of the skin in the area of the lower lip
++: soft tissue infiltrate in the submandibular and submental areas
+
+S: PHLEGMON OF THE FLOOR OF THE MOUTH MUST BE DIFFERENTIATED WITH
+-: trismus
++: Ludwig's angina
+-: carbuncle of the lower lip
+-: phlegmon of the buccal region
+-: phlegmon of the temporal region
+
+S: ON THE DAY OF TREATMENT WITH PHLEGMON OF THE BOTTOM OF THE MOUTH, IT IS NECESSARY TO
++: open a purulent focus
+-: start acupuncture
+-: make procaine blockade
+-: prescribe physical therapy
+-: inject respiratory analeptics intramuscularly
+
+S: OPERATIVE ACCESS IN THE TREATMENT OF PHLEGMON OF THE FLOOR OF THE MOUTH IS IN THE INCISION
+-: in the chin area
+-: bordering the angle of the lower jaw
+-: mucous membrane along the wing-: jaw fold
+-: in the submandibular region along the edge of the lower jaw
++: parallel to the edge of the lower jaw arched from corner to corner
+
+S: MAKING AN INCISION IN THE TREATMENT OF PHLEGMON OF THE FLOOR OF THE MOUTH, YOU CAN DAMAGE
+-: tongue
+-: zygomatic bone
+-: facial nerve
+-: parotid salivary gland
++: submandibular salivary gland
+
+S: WITH AN UNFAVORABLE COURSE OF PHLEGMON OF THE FLOOR OF THE MOUTH, THE INFECTION SPREADS
++: to mediastinum
+-: to subdural space
+-: to parotid salivary gland
+-: to pterygopalatine venous plexus
+-: to cavernous sinuses of the brain
+
+S: AN INCISION FOR PHLEGMON OF THE FLOOR OF THE MOUTH IS SUFFICIENT IF IT IS MADE
+-: in the area of fluctuation
+-: in the projection of the root of the tongue
+-: along the border of skin hyperemia
++: for the entire width of the infiltrate
+-: in the place of greatest pain
+
+S: THE CAUSATIVE AGENTS FOR PHLEGMON OF THE SUBMENTAL REGION ARE MOST OFTEN
+-: anaerobes
++: staphylococci
+-: actinomycetota
+-: pale spirochetes
+-: tuberculosis mycobacteria
+
+S: THE REASON FOR THE DEVELOPMENT OF PHLEGMON OF THE SUBMENTAL REGION IS AN INFLAMMATORY PROCESS IN THE AREA
+-: upper lip
+-: maxillary teeth
++: 44, 43, 42, 41 and 31, 32, 33, 34
+-: lymph nodes of the buccal region
+-: lymph nodes in the parotid region
+
+S: A TYPICAL CLINICAL SIGN OF PHLEGMON OF THE SUBMENTAL REGION IS
+-: trismus
+-: swelling of the mucobuccal fold
+-: edema and hyperemia of the buccal areas
+-: hyperemia of the skin in the area of the lower lip
++: infiltration and hyperemia of tissues in the submental areas
+
+S: PHLEGMON OF THE SUBMENTAL REGION IS DIFFERENTIATED WITH
+-: trismus
+-: an abscess of the root of the tongue
++: lower lip carbuncle
+-: phlegmon of the buccal region
+-: phlegmon of the temporal region
+
+S: ON THE DAY OF TREATMENT WITH PHLEGMON OF THE SUBMENTAL AREA, IT IS NECESSARY
++: open a purulent focus
+-: start acupuncture
+-: make procaine blockade
+-: prescribe physical therapy
+-: inject respiratory analeptics intramuscularly
+
+S: OPERATIVE ACCESS IN THE TREATMENT OF PHLEGMON OF THE SUBMENTAL REGION IS IN THE INCISION
+-: bordering the angle of the mandible
+-: mucous membrane along the mucobuccal fold
+-: parallel to the edge of the mandible
+-: in the submandibular region along the edge of the mandible
++: in the chin area parallel to the edge of the anterior part of the mandible
+
+S: WITH AN UNFAVORABLE COURSE OF PHLEGMON OF THE SUBMENTAL REGION, THE INFECTION SPREADS
++: into mediastinum
+-: into the subdural space
+-: in the parotid salivary gland
+-: in the pterygopalatine venous plexus
+-: in the cavernous sinuses of the brain
+
+S: WITH AN UNFAVORABLE COURSE OF PHLEGMON OF THE SUBMENTAL REGION, THE INFECTION SPREADS TO
++: root of the tongue
+-: parotid salivary gland
+-: subdural space
+-: cavernous sinuses
+-: pterygopalatine venous plexus
+
+S: A TYPICAL CLINICAL SIGN OF SUBMANDIBULAR PHLEGMON IS
+-: trismus
+-: hyperemia of the skin in the area of the lower lip
+-: swelling of the wing-:jaw fold
++: infiltration and hyperemia of tissues in the submandibular region
+-: edema and hyperemia of the buccal areas
+
+S: PHLEGMON OF THE SUBMANDIBULAR REGION MUST BE DIFFERENTIATED WITH
+-: trismus
+-: carbuncle of the lower lip
+-: phlegmon of the temporal region
+-: phlegmon of the buccal region
++: acute sialadenitis of the submandibular salivary gland
+
+S: THE COMPLEX OF TREATMENT OF PHLEGMON OF THE SUBMANDIBULAR REGION INCLUDES
++: HBO therapy
+-: cryotherapy
+-: chemotherapy
+-: X-ray therapy
+-: electrocoagulation
+
+S: AN INCISION FOR PHLEGMON OF THE SUBMANDIBULAR REGION IS SUFFICIENT IF IT IS MADE
++: in the area of fluctuation
+-: in the projection of the root of the tongue
+-: along the border of skin hyperemia
+-: the entire width of the infiltrate
+-: in the place of greatest pain
+
+S: THE CAUSATIVE AGENTS IN PHLEGMON OF THE PTERYGOMANDIBLE SPACE ARE MOST OFTEN
++: anaerobes
+-: staphylococci
+-: actinomycetota
+-: pale spirochetes
+-: tuberculosis mycobacteria
+
+S: THE REASON FOR THE DEVELOPMENT OF PHLEGMON OF THE PTERYGOMANDIBLE SPACE IS AN INFLAMMATORY PROCESS IN THE AREA
+-: upper lip
++: third molars
+-: maxillary teeth
+-: lymph nodes of the buccal region
+-: lymph nodes in the parotid region
+
+S: A TYPICAL CLINICAL SIGN OF PHLEGMON OF THE PTERYGOMANDIBLE SPACE IS
+-: diplopia
+-: edema and hyperemia of the buccal areas
++: infiltrate of pterygomandible fold
+-: hyperemia of the skin of the parotid-massetric area
+-: soft tissue infiltrate in the angle of the mandible
+
+S: A TYPICAL CLINICAL SIGN OF PHLEGMON OF THE PTERYGOMANDIBLE SPACE IS
+-: diplopia
+-: edema and hyperemia of the buccal areas
+-: infiltrate of mandible-lingual groove
+-: hyperemia of the skin of the parotid-massetric area
++: edema and hyperemia of the pterygomandible fold
+
+S: PHLEGMON OF THE PTERYGOMANDIBLE SPACE MUST BE DIFFERENTIATED WITH
+-: with carbuncle of the lower lip
+-: with phlegmon of the buccal region
+-: with paratonsillar abscess
+-: with phlegmon of the temporal region
++: with an abscess of the parotid-massetric region
+
+S: PERFORMING AN INCISION IN THE TREATMENT OF PHLEGMON OF THE PTERYGOMANDIBLE SPACE WITH EXTERNAL ACCESS, IT IS POSSIBLE TO DAMAGE
+-: zygomatic bone
+-: phrenic nerve
++: marginal branch n. facialis
+-: parotid salivary gland
+
+S: PERFORMING AN INCISION IN THE TREATMENT OF PHLEGMON OF THE PTERYGOMANDIBLE SPACE WITH INTRAORAL ACCESS, IT IS POSSIBLE TO DAMAGE
+-: lingual nerve
+-: zygomatic bone
+-: phrenic nerve
++: inferior alveolar nerve
+-: parotid salivary gland
+
+S: WITH AN UNFAVORABLE COURSE OF PHLEGMON OF THE PTERYGOMANDIBLE SPACE, THE INFECTION SPREADS
++: to mediastinum
+-: into the subdural space
+-: in the parotid salivary gland
+-: in the venous sinuses of the brain
+-: in the pterygopalatine venous plexus
+
+S: A DISTANT LOCAL COMPLICATION OF PHLEGMON OF THE PTERYGOMANDIBLE SPACE IS
+-: meningoencephalitis
++: muscle contracture
+-: brain abscess
+-: cicatricial eversion of the upper lip
+-: thrombosis of the venous sinuses of the brain
+
+S: A TYPICAL CLINICAL SIGN OF PHLEGMON OF THE INFRATEMPORAL REGION IS
+-: swelling of the mucobuccal fold
++: difficulty opening the mouth
+-: edema and hyperemia of the buccal region
+-: hyperemia of the skin in the area of the lower lip
+-: soft tissue infiltrate in the submandibular and submental areas
+
+S: A TYPICAL CLINICAL SIGN OF PHLEGMON OF THE INFRATEMPORAL REGION IS
++: sand clock symptom
+-: edema of submental area
+-: edema and hyperemia of the buccal region
+-: hyperemia of the skin in the area of the lower lip
+-: infiltrate in the submandibular region
+
+S: OPERATIVE ACCESS IN THE TREATMENT OF PHLEGMON OF THE INFRATEMPORAL REGION IS IN THE EXTERNAL INCISION
+-: in the chin area
+-: along the branches of the facial nerve
+-: bordering the angle of the lower jaw
+-: mucous membrane along the pterygomandible fold
++: in the submandibular region along the edge of the mandible
+
+S: WITH AN UNFAVORABLE COURSE OF PHLEGMON OF THE INFRATEMPORAL REGION, THE INFECTION SPREADS TO
+-: frontal sinuses
+-: posterior mediastinum
++: anterior mediastinum
+-: cavity of the medial ear
+-: parotid salivary gland
+
+S: AN INCISION FOR PHLEGMON OF THE INFRATEMPORAL REGION IS SUFFICIENT IF IT
+-: made in the field of fluctuation
+-: made along the border of skin hyperemia
+-: made in the projection of the pterygopalatine fossa
+-: made in the place of the greatest pain
++: provides free outflow of inflammatory exudate
+
+S: THE CAUSATIVE AGENTS IN PHLEGMON OF THE TEMPORAL REGION ARE MOST OFTEN
+-: staphylococci
+-: actinomycetota
+-: pale spirochetes
++: facultative anaerobes
+-: tuberculosis mycobacteria
+
+S: THE PRIMARY LOCALIZATION OF THE PURULENT FOCUS WITH PHLEGMON OF THE TEMPORAL REGION IS MOST OFTEN AN ABSCESS IN
+-: canine fossa
+-: buccal region
++: retromolar region
+-: submental region
+-: submandibular region
+
+S: THE PRIMARY LOCALIZATION OF THE PURULENT FOCUS WITH PHLEGMON OF THE TEMPORAL REGION IS MOST OFTEN AN ABSCESS IN
+-: canine fossa
+-: buccal region
++: pterygopalatine fossa
+-: submental region
+-: submandibular region
+
+S: THE PRIMARY LOCALIZATION OF THE PURULENT FOCUS WITH PHLEGMON OF THE TEMPORAL REGION IS MOST OFTEN AN ABSCESS IN
+-: canine fossa
+-: buccal region
+-: submental region
+-: submandibular region
++: pterygomandible region
+
+S: THE PRIMARY LOCALIZATION OF THE PURULENT FOCUS WITH PHLEGMON OF THE TEMPORAL REGION IS MOST OFTEN AN ABSCESS IN
+-: canine fossa
+-: buccal region
+-: submental region
+-: submandibular region
+-: peripharyngeal space
++: infratemporal fossa
+
+S: THE PRIMARY LOCALIZATION OF THE PURULENT FOCUS WITH PHLEGMON OF THE TEMPORAL REGION IS MOST OFTEN AN ABSCESS IN
+-: canine fossa
+-: buccal region
++: infratemporal fossa
+-: submental region
+-: submandibular region
+
+S: A TYPICAL CLINICAL SIGN OF TEMPORAL PHLEGMON IS
+-: swelling of the mucobuccal fold
+-: edema and hyperemia of the buccal areas
+-: hyperemia and infiltration of soft tissues under the zygomatic arch
++: hyperemia and infiltration of soft tissues above the zygomatic arch
+-: soft tissue infiltrate in the submandibular and submental areas
+
+S: A TYPICAL CLINICAL SIGN OF TEMPORAL PHLEGMON IS
++: Difficulty opening the mouth
+-: swelling of the mucobuccal fold
+-: edema and hyperemia of the buccal areas
+-: hyperemia and infiltration of soft tissues under the zygomatic arch
+-: soft tissue infiltrate in the submandibular and submental areas
+
+
+S: ON THE DAY OF TREATMENT WITH PHLEGMON OF THE TEMPORAL REGION, IT IS NECESSARY TO
++: open a purulent focus
+-: start acupuncture
+-: blockade with anesthetic
+-: prescribe physical therapy
+-: inject respiratory analeptics intramuscularly
+
+S: A COMPLICATION OF PHLEGMON OF THE TEMPORAL REGION IS
+-: ptosis
+-: mumps
++: meningitis
+-: cicatricial eversion of the upper lip
+-: cicatricial eversion of the upper eyelid
+
+S: THE CAUSATIVE AGENTS IN PHLEGMON OF THE BUCCAL REGION ARE MOST OFTEN
+-: radiant mushrooms
+-: pale spirochetes
+-: obligate anaerobes
++: facultative anaerobes
+-: tuberculosis mycobacteria
+
+S: THE ODONTOGENIC CAUSE FOR THE DEVELOPMENT OF BUCCAL PHLEGMON IS AN INFLAMMATORY PROCESS IN THE AREA
+-: upper lip
++: teeth of the upper jaw
+-: lymph nodes of the buccal region
+-: lymph nodes in the parotid region
+
+S: THE MOST COMMON NON-ODONTOGENIC CAUSE FOR BUCCAL CELLULITIS IS
+-: furuncle of the lower lip
+-: lymphadenitis of the parotid region
++: buccal mucosal injury
+-: lymphadenitis of the submandibular region
+-: acute periodontitis of the teeth of the mandible
+
+S: THE MOST COMMON NON-ODONTOGENIC CAUSE OF BUCCAL PHLEGMON IS
+-: furuncle of the lower lip
++: buccal lymphadenitis
+-: lymphadenitis of the parotid region
+-: lymphadenitis of the submandibular region
+-: acute periodontitis of the teeth of the mandible
+
+S: A TYPICAL CLINICAL SIGN OF BUCCAL PHLEGMON IS
+-: facial asymmetry
++: cheek hyperemia and infiltrate
+-: difficulty opening the mouth
+-: swelling of the pterygomandible fold
+-: swelling of the sublingual folds
+
+S: PHLEGMON OF THE BUCCAL REGION MUST BE DIFFERENTIATED WITH
+-: trismus
+-: carbuncle of the lower lip
+-: phlegmon of the bottom of the mouth
+-: phlegmon of the temporal region
++: submassetric abscess
+
+S: WITH AN UNFAVORABLE COURSE OF PHLEGMON OF THE BUCCAL REGION, THE INFECTION SPREADS TO
+-: floor of the mouth
+-: subdural space
+-: pterygopalatine venous plexus
+-: cavernous sinuses of the brain
++: parotid-massetric region
+
+S: A TYPICAL OPERATIVE APPROACH IN THE TREATMENT OF PHLEGMON OF THE BUCCAL REGION IS IN THE INCISION
+-: bordering the angle of the lower jaw
+-: in the submental region in the midline
+-: mucous membrane along the pterygomandible fold
+-: in the submandibular region along the edge of the mandible
++: from the buccal mucosa along the lower edge of the infiltrate
+
+S: A TYPICAL OPERATIVE APPROACH IN THE TREATMENT OF PHLEGMON OF THE BUCCAL REGION IS IN THE INCISION
++: along the mucobuccal fold
+-: bordering the angle of the mandible
+-: in the submental region in the midline
+-: mucous membrane along the pterygomandible fold
+-: in the submandibular region along the edge of the mandible
+
+S: A LATE LOCAL COMPLICATION OF BUCCAL PHLEGMON IS
++: cicatricial contracture
+-: brain abscess
+-: cicatricial eversion of the lower lip
+-: upper airway stenosis
+-: thrombosis of the venous sinuses of the brain
+
+S: A LATE LOCAL COMPLICATION OF BUCCAL PHLEGMON IS
++: salivary fistula
+-: brain abscess
+-: cicatricial eversion of the lower lip
+-: upper airway stenosis
+-: thrombosis of the venous sinuses of the brain
+
+S: AN INCISION IN THE TREATMENT OF PHLEGMON OF THE BUCCAL REGION IS SUFFICIENT IF IT IS MADE IN
+-: the area of fluctuation
+-: the projection of the root of the tongue
+-: the border of skin hyperemia
++: the entire width of the infiltrate
+-: the place of greatest pain
+
+S: THE CAUSATIVE AGENTS OF LUDWIG'S ANGINA ARE
+-: pale spirochetes
+-: tuberculosis mycobacteria
+-: staphylococci, streptococci
+-: radiant mushrooms, staphylococci
++: facultative anaerobes, hemolytic streptococcus
+
+S: THE ODONTOGENIC CAUSE FOR THE DEVELOPMENT OF LUDWIG'S ANGINA IS AN INFLAMMATORY PROCESS IN THE AREA
+-: upper lip
+-: maxillary teeth
++: mandibular molars
+-: lymph nodes of the buccal region
+-: lymph nodes in the parotid region
+
+S: A NON-ODONTOGENIC CAUSE FOR THE DEVELOPMENT OF LUDWIG'S ANGINA IS AN INFLAMMATORY PROCESS IN THE AREA
+-: upper lip
++: palatine tonsils
+-: maxillary teeth
+-: lymph nodes of the buccal region
+-: lymph nodes in the parotid region
+
+S: WITH LUDWIG'S ANGINA, CELLULAR SPACES ARE AFFECTED
+-: canine fossa
+-: buccal space
+-: temporal space
+-: parotid-massetric space
++: peripharyngeal space
+
+S: A CHARACTERISTIC FEATURE OF THE CLINICAL PICTURE OF LUDWIG'S ANGINA IS THE LESION
+-: temporal and infratemporal regions
+-: temporal, buccal regions and canine fossa
++: all cellular spaces of the floor of the mouth
+-: pterygopalatine, temporal and infratemporal regions
+-: pterygopalatine, temporal, infratemporal and pterygomandible regions
+
+S: A CHARACTERISTIC FEATURE OF THE CLINICAL PICTURE OF LUDWIG'S ANGINA IS
++: putrefactive, gangrenous phlegmon of the floor of the mouth
+-: limited inflammatory infiltrate of the root of the tongue
+-: a type of erysipelas of the oral mucosa
+-: copious purulent discharge after opening the purulent focus
+-: diffuse inflammatory infiltrate of the pterygopalatine, temporal, infratemporal and pterygomandible regions
+
+S: A CHARACTERISTIC FEATURE OF THE CLINICAL PICTURE OF LUDWIG'S ANGINA IS
++: severe intoxication
+-: no toxicity
+-: the presence of clear boundaries of the inflammatory infiltrate
+-: limited inflammatory infiltrate of the root of the tongue
+-: diffuse inflammatory infiltrate of the pterygopalatine, temporal, infratemporal and pterygomandible regions
+
+S: A CHARACTERISTIC FEATURE OF THE CLINICAL PICTURE OF LUDWIG'S ANGINA IS
+-: free mouth opening
++: difficulty in breathing, opening the mouth
+-: lack of intoxication and fever
+-: the presence of clear boundaries of the inflammatory infiltrate
+-: diffuse inflammatory infiltrate of the pterygopalatine, temporal, infratemporal and pterygomandible regions
+
+S: IN AN UNFAVORABLE COURSE OF LUDWIG'S ANGINA, THE INFECTION SPREADS
++: to mediastinum
+-: in the parotid salivary gland
+-: in the venous sinuses of the brain
+-: in the pterygopalatine venous plexus
+
+S: ON THE DAY OF TREATMENT FOR LUDWIG'S ANGINA, IT IS NECESSARY
++: open a purulent focus
+-: make a puncture
+-: blockade with anesthetic
+-: prescribe physical therapy
+-: inject respiratory analeptics intramuscularly
+
+S: SURGICAL INTERVENTION IN THE TREATMENT OF LUDWIG'S ANGINA INVOLVES DRAINAGE OF CELLULAR SPACES
+-: temporal and infratemporal
+-: mandibule, lingual and buccal
+-: retromandible and parotid-massetric
+-: parotid-massetric and submandibular
++: submandibular, submental and sublingual
+
+S: SURGICAL INTERVENTION IN THE TREATMENT OF LUDWIG'S ANGINA INVOLVES DRAINAGE OF CELLULAR SPACES
+-: temporal and infratemporal
+-: mandible, lingual and buccal
+-: retromandible and parotid-massetric
+-: parotid-massetric and submandibular
++: root of the tongue, peripharyngeal and pterygomandible
+
+S: A TYPICAL OPERATIVE APPROACH IN THE TREATMENT OF LUDWIG'S ANGINA IS INCISION
+-: bordering the angle of the lower jaw
+-: in the submental region in the midline
+-: mucous membrane along the pterygomandible fold
+-: in the submandibular region along the edge of the lower jaw
++: parallel to the edge of the lower jaw arched from corner to corner
+
+S: IN AN UNFAVORABLE COURSE OF LUDWIG'S ANGINA, AN EARLY LOCAL COMPLICATION IS
+-: xerostomia
+-: salivary fistulas
+-: cicatricial contracture
+-: facial paralysis
++: upper airway stenosis
+
+S: IN AN UNFAVORABLE COURSE OF LUDWIG'S ANGINA, AN EARLY LOCAL COMPLICATION IS
++: mediastinitis
+-: xerostomia
+-: salivary fistulas
+-: cicatricial contracture
+-: facial paralysis
+
+S: A FORM OF SEPSIS WITH FULMINANT DEVELOPMENT
+-: purulent resorptive fever
++: septicemia
+-: septicopyemia
+-: chronic sepsis
+
+S: A FORM OF SEPSIS WITH THE FORMATION OF PURULENT METASTASES
+-: purulent resorptive fever
+-: septicemia
++: septicopyemia
+-: chronic sepsis
+
+S: THE FULMINANT SEPSIS IS WHEN THE CLINICAL PICTURE MANIFESTS ITSELF WITHIN (IN DAY)
++: 1-2
+-: 5-7
+-: 7-14
+-: more then 14
+
+S: THE ACUTE SEPSIS IS WHEN THE CLINICAL PICTURE MANIFESTS ITSELF WITHIN (IN DAY)
+-: 1-2
++: 5-7
+-: 7-14
+-: more then 14
+
+S: THE SUBACUTE SEPSIS IS WHEN THE CLINICAL PICTURE MANIFESTS ITSELF WITHIN (IN DAY)
+-: 1-2
+-: 5-7
++: 7-14
+-: more then 14
+
+S: THE CHRONIC SEPSIS IS WHEN THE CLINICAL PICTURE MANIFESTS ITSELF WITHIN (IN DAY)
+-: 1-2
+-: 5-7
+-: 7-14
++: more then 14
+
+S: FOR THE TREATMENT OF SEPSIS WITH THE DEVELOPMENT OF ANAEROBIC INFECTION WE USE
++: Metronidazole
+-: Furazolidone
+-: Septrim
+-: Oxacilli
+-: Methicillin
+
+S: THE USE OF CORTICOSTEROIDS IN SEPSIS IS INDICATED WHEN 
++: allergic reaction develops
+-: severe hyperthermia develops
+-: anaerobic infection develops
+-: chronic sepsis develops
+-: severe pain syndrome develops
+
+S: THE PROGNOSIS FOR SEPSIS IS SERIOUS
++: always
+-: often
+-: depending on the clinical course of sepsis
+-: not serious
+
+S: TREATMENT OF PATIENTS WITH ACUTE SEPSIS IS CARRIED OUT IN
++: intensive care unit
+-: maxillofacial department
+-: dental surgery department 
+-: emergency unit
+-: infectious disease department
+
+S: FURUNKULOSIS - IS
+-: acute purulent inflammation of the cellular tissue
+-: specific lesion of skin appendages
+-: acute purulent inflammation of the sweat gland
+-: serous inflammation of the hair follicle
++: acute purulent-necrotic inflammation of the hair follicle
+
+S: CARBUNKLE - IS
+-: acute purulent inflammation of the cellular tissue
+-: specific lesion of skin appendages
+-: acute purulent inflammation of the sweat glands
+-: serous inflammation of hair follicles
++: diffuse acute purulent-necrotic inflammation of several hair follicles
+
+S: PATHOGENS IN FURUNCULAS OF THE MAXILLOFACIAL MOST OFTEN ARE
+-: streptococci
+-: actinomycosis
+-: pale spirochetes
++: staphylococcus aureus
+-: tuberculous mycobacteria
+
+S: PATHOGENS IN CARBUNCULES OF THE MAXILLOFAQAL AREA MOST OFTEN ARE
+-: streptococci
+-: actinomycosis
+-: pale spirochetes
++: staphylococcus aureus
+-: tuberculous mycobacteria
+
+S: PATHOGENS IN CARBUNCULES OF THE MAXILLOFAQAL AREA MOST OFTEN ARE
+-: radiant mushrooms
+-: Lefleur bacteria
+-: pale spirochetes
++: staphylococci, streptococci
+-: tuberculous mycobacteria
+
+S: MAN. 20 YEARS OLD COMPLAINS OF AN ULCER ON THE BUCCAL MUCOSA ON THE RIGHT, WHICH APPEARED 2 WEEKS AGO, NO PAIN. ON EXAMINATION: ON THE BUCCAL MUCOSA THERE IS A BRIGHT RED ULCER, ROUND SAUCER-SHAPED, PAINLESS, CARTILAGE-LIKE BASE. WHICH OF THE FOLLOWING IS THE MOST LIKELY DIAGNOSIS:
+-: erysipelas
++: syphilis
+-: tuberculosis
+-: actinomycosis
+-: anthrax
+
+S: PROMOTES THE DEVELOPMENT OF FURUNCULOSIS OF THE MAXILLOFACIAL REGION
+-: endarteritis
++: diabetes mellitus
+-: hypertension
+-: mental illness
+
+S: THE MAIN ETIOLOGICAL FACTOR OF FURUNCULOSIS OF THE FACIAL REGION IS
+-: endarteritis
+-: hypertension
+-: mental illness
++: decrease in the overall reactivity of the body
+
+S: PROMOTES THE DEVELOPMENT OF FURUNCULOSIS OF THE MAXILLOFACIAL AREA
++: tuberculosis
+-: endarteritis
+-: mental illness
+-: hypertension
+
+S: TYPICAL CLINICAL SIGN OF FACIAL FURUNCUL IS LIMITED
+-: area of skin hyperemia
+-: cyanotic skin infiltrate
+-: dense soft tissue infiltrate
++: hyperemic, cone-shaped infiltrate protruding above the skin surface
+-: hyperemic, cone-shaped infiltrate pressed under the skin surface
+
+S: A TYPICAL CLINICAL SIGN OF A FACIAL FURUNCLE IS PAINFUL
+-: area of skin hyperemia
+-: cyanotic skin infiltrate
+-: infiltrate in the thickness of soft tissues
+-: dense, purple soft tissue infiltrate
++: purple infiltrate with purulent-necrotic rods
+
+S: A GENERAL SOMATIC COMPLICATION OF FACIAL FURUNCULUS IS
++: sepsis
+-: sinusitis
+-: diplopia
+-: erysipelatous inflammation
+-: hypertensive crisis
+
+S: A LOCAL COMPLICATION OF FACIAL FURUNCULUS IS
+-: diplopia
+-: sinusitis
+-: erysipelatous inflammation
+-: hypertensive crisis
++: thrombophlebitis of facial veins
+
+S: A GENERAL SOMATIC COMPLICATION OF FACIAL FURUNCULUS IS
+-: sinusitis
+-: diplopia
++: purulent meningitis
+-: erysipelatous inflammation
+-: hypertensive crisis
+
+S: A LOCAL COMPLICATION OF FACIAL FURUNCULUS IS
+-: diplopia
+-: sinusitis
++: lymphadenitis
+-: erysipelatous inflammation
+-: hypertensive crisis
+
+S: A LOCAL COMPLICATION OF FACIAL FURUNCULUS IS
+-: diplopia
+-: sinusitis
++: abscess formation
+-: erysipelatous inflammation
+-: hypertensive crisis
+
+S: SURGICAL AID IN PROGRESSION OF LOCAL AND GENERAL MANIFESTATIONS OF A FURUNCUL OF THE PERSON IS IN
+-: excision of the boil
+-: drainage of the focus of inflammation
+-: cryosurgical impact
++: cruciform dissection, drainage of the focus of inflammation
+
+S: IN THE COMPLEX THERAPY OF FURUNCULES AND CARBUNCULES OF THE FACE INCLUDED
+-: radial
+-: manual
+-: sedative
++: HBO therapy
+-: hypotensive
+
+S: IN THE COMPLEX THERAPY OF FURUNCULES AND CARBUNCULES OF THE FACE INCLUDED
+-: radial
+-: manual
+-: sedative
++: physiotherapy
+-: hypotensive
+
+S: IN THE COMPLEX OF TREATMENT OF FURUNCULOSIS OF MAXILLOFACIAL AREA INCLUDED
+-: radial
+-: manual
+-: sedative
+-: hypotensive
++: autohemotherapy
+
+S: IN THE COMPLEX OF TREATMENT OF FURUNCULOSIS OF MAXILLOFACIAL AREA INCLUDED
+-: radial
+-: sedative
+-: manual
+-: hypotensive
++: antibacterial
+
+S: IN THE COMPLEX OF TREATMENT OF FURUNCULOSIS OF MAXILLOFACIAL AREA INCLUDED
+-: radial
+-: sedative
+-: manual
+-: hypotensive
++: desensitizing
+
+S: IN THE COMPLEX OF THERAPY OF FURUNCULOSIS OF MAXILLOFACIAL AREA INCLUDED
+-: radial
+-: sedative
+-: manual
+-: hypotensive
++: detoxification
+
+S: AT THE BEGINNING OF Erysipelas, UV-IRRADIATION IS PRESCRIBED IN DOSES
+-: hypo erythemal
++: hyper erythemal
+-: mini erythema
+-: medium erythema
+
+S: ORCHITIS AS A COMPLICATION IS OBSERVED IN BOYS WITH
++: acute mumps
+-: chronic parenchymal parotitis
+-: calculous sialadenitis
+-: adenocarcinoma
+ 
+S: THE RADIOGRAPHIC METHOD USED FOR THE DIAGNOSTICS OF ONCODISEASES OF THE SALIVARY GLANDS IS
++: sialography
+-: orthopantomography
+-: lymphography
+-: teleradiography
+
+S: WATER-INSOLUTE SUBSTANCE IS USED FOR SIALOGRAPHY
++: Iodolipol
+-: Verographin
+-: CardioTrust
+-: Urotrust
+
+S: X-RAY CONTRAST STUDY OF THE PAROTUS SALIVAL GLAND IS CARRIED OUT IN PROJECTIONS
++: lateral, straight
+-: front, back
+-: nasolabial
+-: nasopharyngeal
+
+S: PROJECTION IS USED FOR X-RAY CONTRAST EXAMINATION
++: lateral
+-: front
+-: axial
+-: oblique
+
+S: WITH A NORMALLY FUNCTIONING GLAND, THE LAST IS RELEASED FROM THE WATER-SOLUBLE X-RAY CONTRAST SUBSTANCE THROUGH
++: 3-5 minutes
+-: 10-20 minutes
+-: 2-3 hours
+-: 2-3 days
+
+S: IN FUNCTIONAL RELATIONSHIP FOR SIALOGRAPHY, X-RAY CONTRAST SUBSTANCES ARE MORE GENUINE
++: water soluble
+-: oil
+-: alcohol
+-: alkaline
+
+S: HERZENBERG'S PAROTITIS IS CALLED SIALOADENITIS
++: lymphogenous
+-: contact
+-: bacterial
+-: caused by the herpes virus
+
+S: A SIGN OF HERZENBERG'S FALSE PAROTITIS ON THE SIALOGRAM IS
++: no change
+-: accumulation of contrast mass in the parenchyma
+-: narrowing of the ducts in the parenchyma
+-: narrowing of the excretory duct
+
+S: THE SIALOGRAPHIC SIGN OF LYMPHOGENIC PAROTITIS IS CHARACTERIZED BY THE ACCUMULATION OF THE X-RAY MASS IN THE PARENCHYMA OF THE GLANDS IN THE FORM
++: "ink stain"
+-: "bunch of grapes"
+-: narrowing of the ducts of the parenchyma
+-: narrowing of the mouth of the duct of the salivary gland
+
+S: THE SIALOGRAPHIC SIGN OF LYMPHOGENIC PAROTITIS IS CHARACTERIZED BY THE ACCUMULATION OF THE X-RAY MASS IN THE PARENCHYMA OF THE GLANDS IN THE FORM
++: "ink stain"
+-: "bunch of grapes"
+-: narrowing of the ducts of the parenchyma
+-: narrowing of the mouth of the duct of the salivary gland
+
+S: OPENING OF THE CAPSULE OF THE SALIVARY GLAND IN ACUTE SIALOADENITIS IS PERFORMED
++: only after the appearance of foci of softening and fluctuation in the region of the gland
+-: with the development of infiltrative changes in the parenchyma of the gland
+-: after the appearance of purulent discharge from the excretory duct of the gland
+-: with the development of progressive dry mouth
+
+S: FOR SIALADENITIS OF VIRAL ETIOLOGY, IT IS CHARACTERISTIC THAT FROM THE EXECUTIVE DUCT OF THE AFFECTED GLAND
++: no saliva is produced
+-: unchanged saliva is secreted
+-: thick pus
+-: saliva is secreted with an admixture of pus
+
+S: DETECTION ON THE RADIOGRAPH OF "BASKETS" FILLED WITH CONTRAST IN THE AREA OF THE SALIVARY GLANDS WITH THEIR SLOW ABILITY TO EVACUATION, CHARACTERISTIC FOR THE SIALOGRAPHIC PICTURE
++: parenchymal sialadenitis
+-: interstitial sialadenitis
+-: sialodochitis
+-: mumps
+
+S: TREATMENT OF A PATIENT WITH ACUTE SIALOADENITIS CONSISTS IN
++: stimulation of salivation, anti-inflammatory therapy
+-: the appointment of desensitizing therapy
+-: removal of the affected gland
+-: the introduction of a hypertonic solution into the duct
+
+S: CHRONIC INFLAMMATORY DISEASES OF THE SALIVARY GLANDS ARE
++: parenchymal sialadenitis
+-: Sjögren's disease
+-: Mikulich's disease
+-: mumps
+
+S: MUMPS IS CAUSED BY
++: filterable virus
+-: streptococcus
+-: staphylococcus aureus
+-: fusobacterium
+
+S: A LOCAL COMPLICATION OF PAROTITIS IS
++: purulent fusion of the gland
+-: meningitis
+-: neuralgia
+-: the formation of stones
+
+S: INCREASED SALIVATION OCCURS IN PATIENTS WITH THE DISEASE
++: toxic stomatitis
+-: sialadenitis
+-: periodontitis in the acute stage
+-: multiple dental caries
+
+S: STIMULATES SALIVATION:
+-: atropine
++: pilocarpine
+-: chlorhexidine
+-: potassium iodide
+-: calcium chloride
+
+S: SUPPRESSES SALIVATION:
++: atropine
+-: pilocarpine
+-: chlorhexidine
+-: potassium iodide
+-: calcium chloride
+
+S: ANTI-INFLAMMATORY DRUG WITH TROPISM FOR GLANDULAR TISSUE:
+-: atropine
+-: pilocarpine
+-: chlorhexidine
++: potassium iodide
+-: calcium chloride
+
+S: THE CONTRAST FOR SIALOGRAPHY OF PARENCHYMAL SIALADENITIS IS CHARACTERIZED BY:
+-: expansion of the main duct
+-: narrowing of the ducts of all orders
++: focal accumulations of a contrast agent
+-: ampoule expansion of the ducts of the II-III order
+
+S: THE CONTRAST FOR SIALOGRAPHY OF INTERSTITIAL SIALADENITIS IS CHARACTERIZED BY:
+-: expansion of the main duct
++: narrowing of the ducts of all orders
+-: multiple cavities in the gland
+-: ampoule expansion of the ducts of the II-III order
+
+S: THE CONTRAST FOR SIALOGRAPHY IN SIALODOCHITIS IS CHARACTERIZED BY:
+-: expansion of the main duct
++: ampoule expansion of the ducts
+-: narrowing of the ducts of all orders
+-: multiple layers in the gland
+
+S: FOR CONTRAST SIALOGRAPHY, A CONTRAST AGENT IS INJECTED:
++: into the excretory duct of the gland
+-: intravenously
+-: under the gland capsule
+
+S: WITH AN UNFAVORABLE COURSE OF LUDWIG'S ANGINA, A GENERAL SOMATIC COMPLICATION IS:
++: sepsis
+-: xerostomia
+-: salivary fistulas
+-: cicatricial contracture
+-: paralysis of the facial nerve
+
+S: A COMMON COMPLICATION OF TRAUMATIC OSTEOMYELITIS OF THE JAW IS:
++: sepsis
+-: xerostomia
+-: pericoronitis
+-: osteophlegmon
+-: paresis of the facial nerve
+
+S: A GENERAL SOMATIC COMPLICATION OF A FACIAL BOIL IS:
++: sepsis
+-: sinusitis
+-: diplopia
+-: erysipelas
+-: hypertensive crisis
+
+S: ONE OF THE CLINICAL FORMS OF SEPSIS IS:
+-: early
+-: late
+-: fulminant
++: purulent-resorptive fever
+
+S: ONE OF THE CLINICAL FORMS OF SEPSIS IS:
+-: septicemia
+-: septicopyemia
+-: chronic sepsis
++: all of the above
+
+S: SEPSIS IS DISTINGUISHED DEPENDING ON THE COURSE:
++: fulminant
+-: purulent-resorptive fever
+-: septicemia
+-: septicopyemia
+
+S: SEPSIS IS DISTINGUISHED DEPENDING ON THE COURSE:
+-: acute
+-: subacute
+-: chronic sepsis
++: all of the above
+
+`;
+
+function shuffle(array) {
+  return array.sort(() => Math.random() - 0.5);
+}
+
+function parseQuestion(block) {
+  const lines = block.trim().split("\n");
+  const questionText = lines[0].replace("S:", "").trim();
+
+  const options = [];
+  const correct = [];
+
+  lines.slice(1).forEach(line => {
+    if (line.startsWith("+:")) {
+      correct.push(options.length);
+      options.push(line.replace("+:", "").trim());
+    } else if (line.startsWith("-:")) {
+      options.push(line.replace("-:", "").trim());
+    }
+  });
+
+  const mapped = options.map((opt, i) => ({ text: opt, index: i }));
+  const shuffled = shuffle(mapped);
+
+  return {
+    question: questionText,
+    options: shuffled.map(o => o.text),
+    correct: shuffled
+      .map((o, i) => correct.includes(o.index) ? i : null)
+      .filter(i => i !== null)
+  };
+}
+
+const blocks = rawQuestions.trim().split(/\n\s*\n/);
+let questions = blocks.map(parseQuestion);
+
+
+const quizDiv = document.getElementById("quiz");
+
+questions.forEach((q, qi) => {
+  const div = document.createElement("div");
+  div.className = "question";
+
+  div.innerHTML = `
+    <h3>${qi + 1}. ${q.question}</h3>
+    <div class="options"></div>
+    <div class="feedback" id="feedback-${qi}"></div>
+  `;
+
+  const optionsDiv = div.querySelector(".options");
+
+  q.options.forEach((opt, oi) => {
+    optionsDiv.innerHTML += `
+      <label>
+        <input type="checkbox" name="q${qi}" value="${oi}">
+        ${opt}
+      </label><br>
+    `;
+  });
+
+  quizDiv.appendChild(div);
+});
+
+
+function submitQuiz() {
+  let score = 0;
+
+  questions.forEach((q, qi) => {
+    const checked = [...document.querySelectorAll(
+      `input[name="q${qi}"]:checked`
+    )].map(el => Number(el.value));
+
+    const isCorrect =
+      checked.length === q.correct.length &&
+      checked.every(v => q.correct.includes(v));
+
+    const feedbackDiv = document.getElementById(`feedback-${qi}`);
+
+    if (isCorrect) {
+      score++;
+      feedbackDiv.innerHTML = `<span style="color:green">✔ Correct</span>`;
+    } else {
+      const correctAnswers = q.correct
+        .map(i => q.options[i])
+        .join(", ");
+
+      feedbackDiv.innerHTML = `
+        <span style="color:red">✖ Wrong</span><br>
+        <strong>Correct answer:</strong> ${correctAnswers}
+      `;
+    }
+  });
+
+  alert(`Your score: ${score} / ${questions.length}`);
+}
+
+</script>
+
+</body>
+</html>
